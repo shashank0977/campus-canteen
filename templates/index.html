@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Canteen Checkout</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Campus Canteen</h1>
+      <p class="subtitle">Select your items and check out below.</p>
+    </header>
+
+    <main>
+      <section class="menu-section">
+        <h2>Menu</h2>
+        <table class="menu-table" id="menu-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price (Rs.)</th>
+              <th>In Stock</th>
+              <th>Quantity</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in menu_items %}
+            <tr data-item-id="{{ item.id }}" data-price="{{ item.price }}" data-stock="{{ item.stock }}">
+              <td>{{ item.name }}</td>
+              <td>{{ "%.2f"|format(item.price) }}</td>
+              <td>{{ item.stock }}</td>
+              <td>
+                <input
+                  type="number"
+                  class="qty-input"
+                  min="0"
+                  max="10"
+                  value="0"
+                  data-item-id="{{ item.id }}"
+                  aria-label="Quantity for {{ item.name }}"
+                />
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="checkout-section">
+        <h2>Your Details</h2>
+        <label for="customer-name">Name</label>
+        <input type="text" id="customer-name" maxlength="60" placeholder="Enter your name" />
+
+        <button id="checkout-btn" type="button">Place Order</button>
+
+        <div id="result" class="result" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

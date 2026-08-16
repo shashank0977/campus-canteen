@@ -1,0 +1,148 @@
+:root {
+  --border: #d8d8d8;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --accent: #2f6f4f;
+  --accent-dark: #234f39;
+  --error: #b3261e;
+  --error-bg: #fdecea;
+  --success-bg: #eaf6ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #fafafa;
+  color: var(--text);
+  margin: 0;
+  padding: 0 16px 48px;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+header {
+  padding: 28px 0 8px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 24px 0 8px;
+}
+
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.menu-table th,
+.menu-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.menu-table th {
+  background: #f2f2f2;
+  font-weight: 600;
+}
+
+.qty-input {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.checkout-section {
+  margin-top: 8px;
+}
+
+.checkout-section label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+#customer-name {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+#checkout-btn {
+  margin-top: 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+#checkout-btn:hover {
+  background: var(--accent-dark);
+}
+
+#checkout-btn:disabled {
+  background: #a9a9a9;
+  cursor: not-allowed;
+}
+
+.result {
+  margin-top: 18px;
+}
+
+.result .error-box {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.result .success-box {
+  background: var(--success-bg);
+  border: 1px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+
+.result .success-box table {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+
+.result .success-box td {
+  padding: 3px 0;
+}
+
+.result .totals-row td {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  font-weight: 600;
+}
